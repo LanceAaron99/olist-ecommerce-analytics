@@ -1,0 +1,10 @@
+check_name,problems
+duplicate order_id in orders,0
+more than one review per order,0
+items with no matching order,0
+items with no matching product,0
+items with no matching seller,0
+orders with no matching customer,0
+items with price <= 0,0
+delivered before purchase,0
+review score outside 1-5,0

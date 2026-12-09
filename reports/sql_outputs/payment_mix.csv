@@ -1,0 +1,5 @@
+payment_type,orders,value_brl,pct_of_value,avg_payment_brl
+credit_card,76248,12493522.0,78.4,163.24
+boleto,19721,2859682.0,17.9,145.01
+voucher,3836,373529.0,2.3,65.22
+debit_card,1526,217748.0,1.4,142.6
