@@ -50,7 +50,7 @@ dates = pd.date_range("2017-01-01", "2018-12-31", freq="D")
 dim_date = pd.DataFrame({"date": dates.date, "year": dates.year, "quarter": "Q" + dates.quarter.astype(str),
                          "month_num": dates.month, "month_name": dates.strftime("%b"),
                          "year_month": dates.strftime("%Y-%m"), "month_start": dates.to_period("M").start_time.date,
-                         "weekday": dates.strftime("%a"), "is_weekend": (dates.weekday >= 5).astype(int)})
+                         "weekday": dates.strftime("%a"), "is_weekend": (dates.day_of_week >= 5).astype(int)})
 
 dim_product = con.execute("SELECT product_id, category, product_weight_g, product_photos_qty FROM products").df()
 dim_product["category"] = dim_product.category.str.replace("_", " ").str.capitalize()
