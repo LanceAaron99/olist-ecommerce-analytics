@@ -32,7 +32,7 @@ So the Head of Operations asked:
 | 4 | **It is mainly a transit problem.** 72% of late orders were handed to the carrier on time. Rio de Janeiro is late 12.1% of the time vs 4.5% for Sao Paulo, only ~400 km away. | Chi-square across states, p < 0.001 |
 | 5 | **Some sellers make it worse.** Missing the handover deadline makes lateness 4x likelier (21.1% vs 5.4%). 46 sellers with poor speed and reviews hold 4% of scored orders but 10% of scored late orders. | Seller scorecard (SQL) |
 | 6 | **Revenue is concentrated.** The top 10% of sellers (302) generate 67% of GMV. | Pareto with window functions |
-| 7 | **Fixing delivery will not fix retention.** Only 3% of customers ever buy twice, whatever happened on their first order (2.55% after a late first order vs 3.05% after an on-time one). | z-test, p = 0.02: real but small |
+| 7 | **Fixing delivery will not fix retention.** Only 3% of customers ever buy twice, whatever happened on their first order (2.54% after a late first order vs 3.06% after an on-time one). | z-test, p = 0.02: real but small |
 
 <p align="center">
   <img src="reports/figures/02_growth_vs_late_rate.png" width="49%">
