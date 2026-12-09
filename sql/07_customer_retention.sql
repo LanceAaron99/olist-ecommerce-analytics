@@ -49,7 +49,7 @@ ORDER BY 1;
 WITH ranked AS (
     SELECT customer_unique_id, order_purchase_timestamp, is_late, review_score,
            ROW_NUMBER() OVER (PARTITION BY customer_unique_id
-                              ORDER BY order_purchase_timestamp) AS order_seq,
+                              ORDER BY order_purchase_timestamp, order_id) AS order_seq,
            COUNT(*)     OVER (PARTITION BY customer_unique_id)   AS total_orders
     FROM order_facts
     WHERE counts_as_sale = 1
@@ -78,8 +78,8 @@ WITH base AS (
 ), scored AS (
     SELECT *,
            DATE '2018-09-01' - last_purchase                 AS recency_days,
-           NTILE(5) OVER (ORDER BY last_purchase)            AS r_score,
-           NTILE(5) OVER (ORDER BY monetary)                 AS m_score
+           NTILE(5) OVER (ORDER BY last_purchase, customer_unique_id)            AS r_score,
+           NTILE(5) OVER (ORDER BY monetary, customer_unique_id)                 AS m_score
     FROM base
 )
 SELECT CASE WHEN frequency > 1 AND r_score >= 4           THEN '1. Loyal & active'

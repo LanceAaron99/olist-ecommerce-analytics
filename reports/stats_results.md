@@ -50,7 +50,7 @@ Pseudo R-squared: 0.170 (n = 96,203).
 ## 5. Does a bad first order stop customers coming back? (two-proportion z-test)
 
 **Business question:** Should we sell 'fix delivery' to leadership as a retention lever?
-- Repeat rate after a late first order: **2.55%** (n = 6,346); after an on-time first order: **3.05%** (n = 86,690); p = 0.024
+- Repeat rate after a late first order: **2.54%** (n = 6,345); after an on-time first order: **3.06%** (n = 86,694); p = 0.019
 
 **Plain English:** the difference is statistically significant but tiny in business terms. Only ~3% of customers ever return, whatever happened on their first order. So the honest pitch is: fixing delivery protects **review scores** (which drive seller ranking and marketplace trust), not repeat purchase. Retention needs its own program.
 

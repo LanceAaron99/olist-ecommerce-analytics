@@ -45,4 +45,4 @@ FROM order_facts f
 JOIN order_items i ON i.order_id = f.order_id
 WHERE f.counts_as_sale = 1
 GROUP BY f.customer_state
-ORDER BY freight_pct_of_price DESC;
+ORDER BY freight_pct_of_price DESC, f.customer_state;

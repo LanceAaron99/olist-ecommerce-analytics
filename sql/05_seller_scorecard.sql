@@ -12,7 +12,7 @@ WITH s AS (
     GROUP BY i.seller_id
 ), ranked AS (
     SELECT seller_id, gmv,
-           ROW_NUMBER() OVER (ORDER BY gmv DESC)             AS seller_rank,
+           ROW_NUMBER() OVER (ORDER BY gmv DESC, seller_id)             AS seller_rank,
            COUNT(*)     OVER ()                              AS n_sellers,
            SUM(gmv)     OVER (ORDER BY gmv DESC
                               ROWS UNBOUNDED PRECEDING)      AS running_gmv,
@@ -64,7 +64,7 @@ SELECT a.seller_id,
        ROUND(100 * a.handover_miss_rate, 1)               AS handover_miss_pct,
        ROUND(100 * a.late_rate, 1)                        AS late_pct,
        ROUND(a.avg_review, 2)                             AS avg_review,
-       NTILE(4) OVER (ORDER BY a.gmv DESC)                AS gmv_quartile,   -- 1 = biggest
+       NTILE(4) OVER (ORDER BY a.gmv DESC, a.seller_id)                AS gmv_quartile,   -- 1 = biggest
        CASE WHEN a.late_rate >= 0.12 AND a.avg_review < 3.9 THEN 'Action: fix or restrict'
             WHEN a.late_rate >= 0.12 OR  a.avg_review < 3.9 THEN 'Watch'
             ELSE 'Healthy' END                            AS seller_status

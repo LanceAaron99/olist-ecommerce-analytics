@@ -116,7 +116,7 @@ out.append(f"- Late rate Jan-Aug 2017: **{a.is_late.mean():.1%}** (n = {len(a):,
 # ------------------------------------------------------------------ 5
 section("5. Does a bad first order stop customers coming back? (two-proportion z-test)",
         "Should we sell 'fix delivery' to leadership as a retention lever?")
-s = df[df.counts_as_sale == 1].sort_values("order_purchase_timestamp")
+s = df[df.counts_as_sale == 1].sort_values(["order_purchase_timestamp", "order_id"])
 s["n_orders"] = s.groupby("customer_unique_id").order_id.transform("count")
 first = s.drop_duplicates("customer_unique_id")
 first = first[first.is_late.notna()]
